@@ -1,11 +1,71 @@
-<div align="center">
+# ZENITH — Focus & Productivity App for Android
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+ZENITH is a local-first native Android productivity application built with Kotlin, Jetpack Compose, Material Design 3, Room, DataStore, WorkManager, Android `UsageStatsManager`, a Kotlin Coroutine-based `FocusForegroundService`, and an optional `AccessibilityService` app blocker.
 
-  <h1>Built with AI Studio</h2>
+## Core Capabilities
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Editorial Light, Midnight Dark & Calm Mode**: Calm Glass aesthetic (`#F6F7FB` canvas, `#5B50F6` violet-indigo primary) with locally bundled `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` typography. Calm Mode shifts the UI to muted neutral stone/slate tones and hides streak and competitive score metrics.
+- **Drift-Free Background Focus Timer (`FocusForegroundService`)**:
+  - 1–240 minute custom slider plus `25`, `45`, `60`, and `90` minute presets.
+  - Kotlin Coroutine ticker anchored to persisted epoch timestamps (`ActiveTimerSnapshot` in DataStore) so active time stays accurate across lock screen, Doze, pause/resume intervals, process death, and device reboots (`BootRecoveryReceiver`).
+  - Live ongoing notification with **Pause / Resume / Finish & Save** controls and completion alert notifications.
+  - Midnight-crossing session splitting across exact calendar dates and hours in the session's timezone while preserving one canonical UUID `sessionId` (preventing duplicate session records).
+- **Task Manager**: Full Room-backed CRUD, priorities (`Low`–`Urgent`), due dates, categories, subjects, estimated durations, interactive `0–100%` progress sliders, search, filtering, priority/due-date sorting, and separate Pending/Completed sections.
+- **Real Focus & Screen-Time Analytics**:
+  - Custom Compose `Canvas` bar charts with dynamic Y-axis ticks and tap-to-inspect tooltips.
+  - Today (hourly) & 7-Day focus graphs, earlier/legacy focus record entry, session history, and CSV export.
+  - Real Android `UsageStatsManager` screen-time analytics (Today / 7 Days, Top 5 / Show All apps with launcher icons, midnight boundary clamping, never fabricated).
+- **Streaks, Mood Check-in & Transparent Productivity Score**:
+  - Streaks calculated strictly from actual saved daily focus totals meeting your daily goal (preserving historical peak streaks).
+  - Transparent `60% Focus / 30% Tasks / 10% Mood` Daily Productivity Score with expandable formula breakdown.
+  - Daily mood journal with mood distribution analytics and CSV export.
+- **Optional App Blocker (`ZenithAccessibilityService`)**:
+  - Searchable list of launchable installed apps via scoped `<queries>`.
+  - Mindful full-screen intervention (`BlockingOverlayActivity`) with active countdown and **Return to Focus** action.
+  - Automatically disengages when focus ends or pauses; explicitly discloses that Accessibility blocking is voluntary and not tamper-proof.
+- **Local-First Ownership**: No account required. Full portable JSON Backup & Restore plus CSV exports via Android Storage Access Framework (zero broad storage permissions).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Project Architecture
 
-</div>
+```text
+app/src/main/java/com/example/
+├── database/       # Room entities, DAOs (idempotent UUID inserts), ZenithDatabase & migrations
+├── data/           # SettingsDataStore (ActiveTimerSnapshot), BackupManager, Moshi DTOs
+├── repositories/   # FocusRepository, TaskRepository, MoodRepository, BlockedAppRepository
+├── domain/         # SessionTimeSplitter (drift-free math & midnight/hour splitting)
+├── analytics/      # FocusAnalyticsEngine (daily/weekly/streaks/60-30-10) & ScreenTimeAnalyticsEngine
+├── services/       # FocusForegroundService, BootRecoveryReceiver, ZenithAccessibilityService, DailyMaintenanceWorker
+├── permissions/    # PermissionManager (Usage Access, Accessibility health, Notifications, launchable apps)
+├── notifications/  # NotificationHelper (channels, ongoing timer controls, completion & reminder alerts)
+├── utilities/      # TimeFormatters & CSV escaping
+└── ui/             # Theme, ViewModel, Canvas Charts, Home, Tasks, FocusTimer, Insights, AppBlocker, Profile
+```
+
+## Setup & Build Instructions
+
+### Prerequisites
+- Android Studio Ladybug / Meerkat or newer
+- JDK 17
+- Android SDK (API 26–36)
+
+### Local Commands
+
+```bash
+# Run JVM & Robolectric automated tests
+./gradlew :app:testDebugUnitTest
+
+# Build Debug APK
+./gradlew :app:assembleDebug
+
+# Build Release APK (provide KEYSTORE_PATH, STORE_PASSWORD, KEY_PASSWORD env vars)
+./gradlew :app:assembleRelease
+```
+
+- Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
+- Application ID: `com.zenith.focus` (`minSdk = 26`, Android 8.0 Oreo+)
+
+## CI / Automated Builds
+
+The included `.github/workflows/android-ci.yml` workflow automatically sets up JDK 17 and the Android SDK, runs `:app:testDebugUnitTest`, builds `:app:assembleDebug`, and uploads `zenith-debug-apk` as a downloadable build artifact.
+
+See [PERMISSIONS_GUIDE.md](PERMISSIONS_GUIDE.md) for detailed Android permission setup instructions and transparency notes.

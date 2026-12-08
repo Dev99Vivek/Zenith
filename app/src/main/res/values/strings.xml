@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Zenith</string>
+    <string name="accessibility_service_label">Zenith Focus Blocker</string>
+    <string name="accessibility_service_description">Optionally pauses access to user-selected distracting apps while an active Zenith focus timer is running. Accessibility-based blocking is voluntary and not tamper-proof.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_add">Quick Action</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_timer_name">Focus Timer</string>
+    <string name="notif_channel_timer_desc">Ongoing countdown notifications while a focus session is active or paused.</string>
+    <string name="notif_channel_completion_name">Session Alerts</string>
+    <string name="notif_channel_completion_desc">Alerts when a focus session finishes or daily reminders trigger.</string>
+    <string name="notif_timer_running">Deep Focus in progress</string>
+    <string name="notif_timer_paused">Focus Timer Paused</string>
+    <string name="notif_timer_complete_title">Focus session complete</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_stop">Finish &amp; Save</string>
+
+    <!-- Blocking Overlay -->
+    <string name="blocker_title">Stay in Focus</string>
+    <string name="blocker_subtitle">You selected this app to stay paused during your focus session.</string>
+    <string name="blocker_return_action">Return to Focus</string>
+    <string name="blocker_disclaimer">Accessibility-based blocking is voluntary and not tamper-proof. It can be bypassed by disabling Accessibility permission or force-stopping Zenith.</string>
+</resources>
