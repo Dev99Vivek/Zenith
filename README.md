@@ -4,6 +4,39 @@
 
 ZENITH is a local-first native Android productivity application built with Kotlin, Jetpack Compose, Material Design 3, Room, DataStore, WorkManager, Android `UsageStatsManager`, a Kotlin Coroutine-based `FocusForegroundService`, and an optional `AccessibilityService` app blocker.
 
+## App Screenshots
+
+The screenshots below show the app's Home, Tasks, Insights, Screen Time, and Profile experiences, including Light, Dark, and Calm Mode appearances.
+
+### Home & Tasks
+
+| Home dashboard | Tasks |
+|---|---|
+| ![Zenith Home dashboard](Screenshot_20261209_085509_Zenith.jpg) | ![Zenith Tasks screen](Screenshot_20261209_085505_Zenith.jpg) |
+| ![Zenith Quick Action sheet](Screenshot_20261209_085453_Zenith.jpg) | ![Zenith Tasks empty state](Screenshot_20261209_085502_Zenith.jpg) |
+
+### Insights & Screen Time
+
+| Focus insights | Screen Time — Today |
+|---|---|
+| ![Zenith Focus Insights](Screenshot_20261209_085445_Zenith.jpg) | ![Zenith Screen Time Today](Screenshot_20261209_085430_Zenith.jpg) |
+
+| Screen Time — 7 Days |
+|---|
+| ![Zenith Screen Time 7 Days](Screenshot_20261209_085437_Zenith.jpg) |
+
+### Profile & Appearance
+
+| Light appearance | Calm Mode |
+|---|---|
+| ![Zenith Profile Light appearance](Screenshot_20261209_085410_Zenith.jpg) | ![Zenith Profile Calm Mode](Screenshot_20261209_085420_Zenith.jpg) |
+
+| Dark appearance |
+|---|
+| ![Zenith Profile Dark appearance](Screenshot_20261209_085424_Zenith.jpg) |
+
+---
+
 ## Core Capabilities
 
 - **Editorial Light, Midnight Dark & Calm Mode**: Calm Glass aesthetic (`#F6F7FB` canvas, `#5B50F6` violet-indigo primary) with locally bundled `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` typography. Calm Mode shifts the UI to muted neutral stone/slate tones and hides streak and competitive score metrics.
@@ -88,5 +121,5 @@ GitHub Actions artifacts expire after 30 days. A tagged GitHub Release is the be
 
 - Public source repository and automated Android CI are available.
 - CI runs unit/Robolectric tests and builds a debug APK on pushes and pull requests targeting `main` or `master`.
-- Screenshots and a permanent release APK are not published yet.
+- Ten app screenshots are published in the gallery above; a permanent release APK is not published yet.
 - The debug APK is for testing. A separately managed release signing key is required for production distribution and app updates.
