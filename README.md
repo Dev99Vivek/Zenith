@@ -1,5 +1,7 @@
 # ZENITH — Focus & Productivity App for Android
 
+[![Zenith Android CI](https://github.com/Dev99Vivek/Zenith/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/Dev99Vivek/Zenith/actions/workflows/android-ci.yml)
+
 ZENITH is a local-first native Android productivity application built with Kotlin, Jetpack Compose, Material Design 3, Room, DataStore, WorkManager, Android `UsageStatsManager`, a Kotlin Coroutine-based `FocusForegroundService`, and an optional `AccessibilityService` app blocker.
 
 ## Core Capabilities
@@ -69,3 +71,22 @@ app/src/main/java/com/example/
 The included `.github/workflows/android-ci.yml` workflow validates the Gradle wrapper, sets up JDK 21 and Android SDK (`platform-tools`, `platforms;android-36.1`, `build-tools;36.0.0`), runs `:app:testDebugUnitTest`, builds `assembleDebug`, verifies the APK file, and uploads `zenith-debug-apk` as a downloadable build artifact.
 
 See [PERMISSIONS_GUIDE.md](PERMISSIONS_GUIDE.md) for detailed Android permission setup instructions and transparency notes.
+
+
+## Download the Debug APK
+
+The latest successful GitHub Actions build publishes a temporary `zenith-debug-apk` artifact:
+
+1. Open [GitHub Actions](https://github.com/Dev99Vivek/Zenith/actions/workflows/android-ci.yml).
+2. Select the latest successful **Zenith Android CI** run.
+3. Under **Artifacts**, download `zenith-debug-apk` and extract the APK.
+4. Install `app-debug.apk` on an Android 8.0+ device. You may need to allow installation from your browser or file manager.
+
+GitHub Actions artifacts expire after 30 days. A tagged GitHub Release is the better option for a permanent public download; no permanent release is published yet.
+
+## Project Status
+
+- Public source repository and automated Android CI are available.
+- CI runs unit/Robolectric tests and builds a debug APK on pushes and pull requests targeting `main` or `master`.
+- Screenshots and a permanent release APK are not published yet.
+- The debug APK is for testing. A separately managed release signing key is required for production distribution and app updates.
