@@ -4,6 +4,40 @@
 
 ZENITH is a local-first native Android productivity application built with Kotlin, Jetpack Compose, Material Design 3, Room, DataStore, WorkManager, Android `UsageStatsManager`, a Kotlin Coroutine-based `FocusForegroundService`, and an optional `AccessibilityService` app blocker.
 
+## App Screenshots
+
+Screenshots are re-encoded WebP images with descriptive filenames. The Android status bar has been cropped from the previews.
+
+### Home & Tasks
+
+| Home dashboard | Tasks empty state |
+|---|---|
+| ![Zenith Home dashboard](screenshots/home-dashboard.webp) | ![Zenith Tasks](screenshots/tasks-empty-state.webp) |
+
+| Quick actions |
+|---|
+| ![Zenith Quick Actions](screenshots/quick-actions.webp) |
+
+### Insights & Screen Time
+
+| Focus insights | Screen time — Today |
+|---|---|
+| ![Zenith Focus Insights](screenshots/focus-insights.webp) | ![Zenith Screen Time Today](screenshots/screen-time-today.webp) |
+
+| Screen time — 7 days |
+|---|
+| ![Zenith Screen Time 7 Days](screenshots/screen-time-7-days.webp) |
+
+### Profile & Appearance
+
+| Light appearance | Calm Mode |
+|---|---|
+| ![Zenith Profile Light](screenshots/profile-light.webp) | ![Zenith Profile Calm Mode](screenshots/profile-calm-mode.webp) |
+
+| Dark appearance — neutral | Dark appearance — violet |
+|---|---|
+| ![Zenith Dark Neutral](screenshots/profile-dark-neutral.webp) | ![Zenith Dark Violet](screenshots/profile-dark-violet.webp) |
+
 ## Core Capabilities
 
 - **Editorial Light, Midnight Dark & Calm Mode**: Calm Glass aesthetic (`#F6F7FB` canvas, `#5B50F6` violet-indigo primary) with locally bundled `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` typography. Calm Mode shifts the UI to muted neutral stone/slate tones and hides streak and competitive score metrics.
@@ -88,5 +122,5 @@ GitHub Actions artifacts expire after 30 days. A tagged GitHub Release is the be
 
 - Public source repository and automated Android CI are available.
 - CI runs unit/Robolectric tests and builds a debug APK on pushes and pull requests targeting `main` or `master`.
-- Screenshots have been removed from the repository; a permanent release APK is not published yet.
+- Ten cleaned WebP screenshots are included in the gallery above; a permanent release APK is not published yet.
 - The debug APK is for testing. A separately managed release signing key is required for production distribution and app updates.
