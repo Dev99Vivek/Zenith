@@ -45,8 +45,8 @@ app/src/main/java/com/example/
 
 ### Prerequisites
 - Android Studio Ladybug / Meerkat or newer
-- JDK 17
-- Android SDK (API 26–36)
+- JDK 21
+- Android SDK (API 26–36.1)
 
 ### Local Commands
 
@@ -55,7 +55,7 @@ app/src/main/java/com/example/
 ./gradlew :app:testDebugUnitTest
 
 # Build Debug APK
-./gradlew :app:assembleDebug
+./gradlew assembleDebug
 
 # Build Release APK (provide KEYSTORE_PATH, STORE_PASSWORD, KEY_PASSWORD env vars)
 ./gradlew :app:assembleRelease
@@ -66,6 +66,6 @@ app/src/main/java/com/example/
 
 ## CI / Automated Builds
 
-The included `.github/workflows/android-ci.yml` workflow automatically sets up JDK 17 and the Android SDK, runs `:app:testDebugUnitTest`, builds `:app:assembleDebug`, and uploads `zenith-debug-apk` as a downloadable build artifact.
+The included `.github/workflows/android-ci.yml` workflow validates the Gradle wrapper, sets up JDK 21 and Android SDK (`platform-tools`, `platforms;android-36.1`, `build-tools;36.0.0`), runs `:app:testDebugUnitTest`, builds `assembleDebug`, verifies the APK file, and uploads `zenith-debug-apk` as a downloadable build artifact.
 
 See [PERMISSIONS_GUIDE.md](PERMISSIONS_GUIDE.md) for detailed Android permission setup instructions and transparency notes.

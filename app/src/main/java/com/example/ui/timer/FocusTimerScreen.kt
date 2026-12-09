@@ -84,7 +84,7 @@ fun FocusTimerScreen(
     var sessionLabel by remember(timerState.status) {
         mutableStateOf(timerState.label)
     }
-    var blockForThisSession by remember(defaultBlockingEnabled, timerState.status) {
+    var blockForThisSession by remember(defaultBlockingEnabled, timerState.status, accessibilityStatus) {
         mutableStateOf(
             if (timerState.isActiveOrPaused) timerState.blockAppsForSession
             else defaultBlockingEnabled && accessibilityStatus == AccessibilityStatus.ENABLED_AND_CONNECTED

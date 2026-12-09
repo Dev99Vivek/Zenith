@@ -68,8 +68,13 @@ class FocusForegroundService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // Ensure foreground promotion quickly if OS started us via startForegroundService
         val action = intent?.action ?: ACTION_RECOVER
+
+        // Android 8+ requires startForeground() promptly after startForegroundService(),
+        // even if recovery immediately finalizes and stops an already-elapsed session.
+        if (!isForegroundStarted && (action == ACTION_START || action == ACTION_RESUME || action == ACTION_RECOVER)) {
+            promoteImmediateForegroundPlaceholder()
+        }
 
         serviceScope.launch {
             stateMutex.withLock {
@@ -92,6 +97,29 @@ class FocusForegroundService : Service() {
         // START_STICKY instructs Android to recreate the service if killed under memory pressure;
         // null intent triggers ACTION_RECOVER from DataStore snapshot.
         return START_STICKY
+    }
+
+    private fun promoteImmediateForegroundPlaceholder() {
+        val ui = FocusTimerStateHolder.state.value
+        val notification = NotificationHelper.buildTimerForegroundNotification(
+            context = this,
+            remainingMs = ui.remainingMs,
+            activeElapsedMs = ui.activeElapsedMs,
+            plannedMs = ui.plannedDurationMs,
+            isPaused = ui.status == TimerRunStatus.PAUSED,
+            label = ui.label,
+            blockingActive = false
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(
+                NotificationHelper.TIMER_NOTIFICATION_ID,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(NotificationHelper.TIMER_NOTIFICATION_ID, notification)
+        }
+        isForegroundStarted = true
     }
 
     private suspend fun handleStartLocked(
